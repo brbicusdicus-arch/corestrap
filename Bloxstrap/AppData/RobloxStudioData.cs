@@ -1,7 +1,35 @@
-﻿namespace Bloxstrap.AppData
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+
+namespace Bloxstrap.AppData
 {
     public class RobloxStudioData : CommonAppData, IAppData
     {
+        private static readonly IReadOnlyDictionary<string, string> _customMap = new ReadOnlyDictionary<string, string>(
+            new Dictionary<string, string>(15)
+            {
+                ["RobloxStudio.zip"]                = @"",
+                ["LibrariesQt5.zip"]                = @"",
+
+                ["content-studio_svg_textures.zip"] = @"content\studio_svg_textures\",
+                ["content-qt_translations.zip"]     = @"content\qt_translations\",
+                ["content-api-docs.zip"]            = @"content\api_docs\",
+
+                ["extracontent-scripts.zip"]        = @"ExtraContent\scripts\",
+
+                ["studiocontent-models.zip"]        = @"StudioContent\models\",
+                ["studiocontent-textures.zip"]      = @"StudioContent\textures\",
+
+                ["BuiltInPlugins.zip"]              = @"BuiltInPlugins\",
+                ["BuiltInStandalonePlugins.zip"]    = @"BuiltInStandalonePlugins\",
+
+                ["ApplicationConfig.zip"]           = @"ApplicationConfig\",
+                ["Plugins.zip"]                     = @"Plugins\",
+                ["Qml.zip"]                         = @"Qml\",
+                ["StudioFonts.zip"]                 = @"StudioFonts\",
+                ["RibbonConfig.zip"]                = @"RibbonConfig\"
+            });
+
         public string ProductName => "Roblox Studio";
 
         public string BinaryType => "WindowsStudio64";
@@ -14,28 +42,6 @@
 
         public override JsonManager<DistributionState> DistributionStateManager => App.StudioState;
 
-        public override IReadOnlyDictionary<string, string> PackageDirectoryMap { get; set; } = new Dictionary<string, string>()
-        {
-            { "RobloxStudio.zip",                @"" },
-            { "LibrariesQt5.zip",                @"" },
-
-            { "content-studio_svg_textures.zip", @"content\studio_svg_textures\"},
-            { "content-qt_translations.zip",     @"content\qt_translations\" },
-            { "content-api-docs.zip",            @"content\api_docs\" },
-
-            { "extracontent-scripts.zip",        @"ExtraContent\scripts\" },
-
-            { "studiocontent-models.zip",        @"StudioContent\models\" },
-            { "studiocontent-textures.zip",      @"StudioContent\textures\" },
-
-            { "BuiltInPlugins.zip",              @"BuiltInPlugins\" },
-            { "BuiltInStandalonePlugins.zip",    @"BuiltInStandalonePlugins\" },
-
-            { "ApplicationConfig.zip",           @"ApplicationConfig\" },
-            { "Plugins.zip",                     @"Plugins\" },
-            { "Qml.zip",                         @"Qml\" },
-            { "StudioFonts.zip",                 @"StudioFonts\" },
-            { "RibbonConfig.zip",                @"RibbonConfig\" }
-        };
+        public override IReadOnlyDictionary<string, string> PackageDirectoryMap { get; set; } = _customMap;
     }
 }
